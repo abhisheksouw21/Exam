@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminae — Hair Growth Redefined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #f9f4ee;
+      --sand:     #e8ddd0;
+      --warm:     #c9a882;
+      --gold:     #b08850;
+      --bark:     #5c3d2e;
+      --ink:      #1a1008;
+      --mist:     #f2ede7;
+      --accent:   #d4a55a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: rgba(249,244,238,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(176,136,80,.15);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(92,61,46,.08); }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--bark);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--bark); text-decoration: none; font-weight: 500;
+      position: relative; transition: color .25s;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-3px; left:0; right:100%;
+      height:1px; background:var(--gold); transition: right .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { right:0; }
+    .nav-cta {
+      background: var(--bark); color: var(--cream) !important;
+      padding: .5rem 1.4rem; border-radius: 2px;
+      letter-spacing: .1em; transition: background .25s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; }
+    .nav-cta::after { display:none !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:24px; height:2px; background:var(--bark); transition: .3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 0 5vw; padding-top: 90px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 70% 80% at 80% 50%, #e8ddd055 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 10% 90%, #c9a88222 0%, transparent 60%);
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--gold); }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05; font-weight: 300; color: var(--bark);
+      margin-bottom: 1.6rem;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 1rem; line-height: 1.75; color: #7a6355;
+      max-width: 460px; margin-bottom: 2.8rem; font-weight: 300;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--bark); color: var(--cream);
+      padding: .85rem 2.2rem; font-size: .85rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      border: none; cursor: pointer; border-radius: 2px;
+      transition: background .25s, transform .2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--bark);
+      padding: .85rem 2.2rem; font-size: .85rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      border: 1px solid var(--bark); cursor: pointer; border-radius: 2px;
+      transition: all .25s; text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--bark); color: var(--cream); }
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .hero-illustration {
+      width: 420px; height: 520px;
+      border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+      background: linear-gradient(145deg, #dbc89e 0%, #c9a882 40%, #a07848 100%);
+      position: relative; overflow: hidden;
+      box-shadow: 0 40px 80px rgba(92,61,46,.25);
+      animation: morph 8s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%; }
+      33%      { border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%; }
+      66%      { border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%; }
+    }
+    .hero-illustration::before {
+      content:''; position:absolute; inset:0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23fff' stroke-width='.3' opacity='.3'/%3E%3C/svg%3E") center/60px repeat;
+    }
+    .hero-badge {
+      position: absolute; bottom: -20px; left: -20px;
+      width: 110px; height: 110px; border-radius: 50%;
+      background: var(--gold); color: var(--cream);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      box-shadow: 0 8px 32px rgba(176,136,80,.4);
+      animation: spin-slow 18s linear infinite;
+    }
+    .hero-badge big { font-size: 1.8rem; font-weight: 600; line-height: 1; }
+    .hero-badge small { font-size: .55rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+    }
+    .stat-item { display: flex; flex-direction: column; gap: .2rem; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 600; color: var(--bark); line-height: 1;
+    }
+    .stat-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #9a7e6f; }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--bark); color: var(--cream);
+      padding: .85rem 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex; gap: 4rem;
+      animation: marquee 30s linear infinite;
+    }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .marquee-item {
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-item::after { content: '✦'; color: var(--accent); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 5vw; }
+    .section-tag {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .8rem; display: flex; align-items: center; gap:.6rem;
+    }
+    .section-tag::before { content:''; width:24px; height:1px; background:var(--gold); }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 300; color: var(--bark);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    h2 em { font-style: italic; color: var(--gold); }
+
+    /* ── SCIENCE ── */
+    #science { background: var(--mist); }
+    .science-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem;
+    }
+    .science-text p { color:#7a6355; line-height:1.8; font-weight:300; font-size:.95rem; margin-bottom:1.2rem; }
+    .pillars { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .pillar {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.2rem 1.4rem;
+      background: var(--cream); border-radius: 4px;
+      border-left: 3px solid var(--gold);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .pillar:hover { transform: translateX(4px); box-shadow: 4px 4px 20px rgba(92,61,46,.08); }
+    .pillar-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .pillar h4 { font-size: .88rem; font-weight: 500; color:var(--bark); margin-bottom:.25rem; }
+    .pillar p { font-size: .8rem; color:#9a7e6f; line-height:1.6; }
+    .science-visual {
+      position: relative; display: flex; justify-content: center;
+    }
+    .science-card {
+      background: var(--cream); border-radius: 8px;
+      padding: 2.5rem; width: 100%;
+      box-shadow: 0 20px 60px rgba(92,61,46,.12);
+    }
+    .science-card h3 {
+      font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:400;
+      color:var(--bark); margin-bottom:1.8rem;
+    }
+    .ingredient-list { display: flex; flex-direction: column; gap: 1rem; }
+    .ingredient {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .ing-name { font-size: .82rem; color: var(--bark); font-weight: 500; min-width: 130px; }
+    .ing-bar-wrap { flex:1; height:6px; background:var(--sand); border-radius:3px; overflow:hidden; }
+    .ing-bar { height:100%; border-radius:3px; background: linear-gradient(90deg, var(--warm), var(--gold)); transition: width 1s ease; }
+    .ing-pct { font-size:.75rem; color:var(--gold); min-width:36px; text-align:right; font-weight:500; }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--cream); }
+    .products-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .product-card {
+      background: var(--mist); border-radius: 6px; overflow: hidden;
+      transition: transform .3s, box-shadow .3s; cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(92,61,46,.15); }
+    .product-img {
+      height: 280px; position: relative; overflow: hidden;
+    }
+    .product-img-bg {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-orb {
+      width: 140px; height: 140px; border-radius: 50%;
+      box-shadow: 0 10px 40px rgba(0,0,0,.15);
+      position: relative;
+    }
+    .product-orb::after {
+      content:''; position:absolute; top:15%; left:20%; width:25%; height:25%;
+      background: rgba(255,255,255,.4); border-radius:50%; filter:blur(4px);
+    }
+    .product-tag {
+      position:absolute; top:14px; right:14px;
+      background:var(--bark); color:var(--cream);
+      font-size:.65rem; letter-spacing:.1em; text-transform:uppercase;
+      padding:.3rem .7rem; border-radius:2px;
+    }
+    .product-info { padding: 1.6rem; }
+    .product-info h3 {
+      font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:400;
+      color:var(--bark); margin-bottom:.4rem;
+    }
+    .product-info p { font-size:.8rem; color:#9a7e6f; line-height:1.65; margin-bottom:1rem; }
+    .product-footer { display:flex; justify-content:space-between; align-items:center; }
+    .price { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--bark); }
+    .add-btn {
+      background:transparent; border:1px solid var(--bark); color:var(--bark);
+      padding:.4rem 1rem; font-size:.72rem; letter-spacing:.1em;
+      text-transform:uppercase; cursor:pointer; border-radius:2px;
+      transition: all .25s;
+    }
+    .add-btn:hover { background:var(--bark); color:var(--cream); }
+
+    /* ── RITUAL ── */
+    #ritual { background: var(--bark); color: var(--cream); }
+    #ritual .section-tag { color: var(--accent); }
+    #ritual .section-tag::before { background: var(--accent); }
+    #ritual h2 { color: var(--cream); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .step-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px; padding: 2rem 1.5rem; text-align: center;
+      transition: background .3s, transform .3s;
+    }
+    .step-card:hover { background: rgba(255,255,255,.1); transform: translateY(-4px); }
+    .step-num {
+      font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:300;
+      color: rgba(212,165,90,.35); line-height: 1; margin-bottom: 1rem;
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .step-card h4 { font-size:.9rem; letter-spacing:.06em; margin-bottom:.7rem; color:var(--sand); }
+    .step-card p { font-size:.78rem; color: rgba(249,244,238,.55); line-height:1.7; }
+
+    /* ── TESTIMONIALS ── */
+    #reviews { background: var(--mist); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; margin-top: 3.5rem; }
+    .review-card {
+      background: var(--cream); border-radius: 6px; padding: 2rem;
+      box-shadow: 0 4px 24px rgba(92,61,46,.06);
+      transition: transform .3s;
+    }
+    .review-card:hover { transform: translateY(-4px); }
+    .stars { color: var(--gold); font-size: 1rem; letter-spacing: .15em; margin-bottom: 1rem; }
+    .review-card blockquote {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.1rem; line-height: 1.7; color: var(--bark);
+      margin-bottom: 1.4rem;
+    }
+    .reviewer { display: flex; align-items: center; gap: .9rem; }
+    .reviewer-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600;
+      color:var(--cream);
+    }
+    .reviewer-name { font-size: .85rem; font-weight: 500; color: var(--bark); }
+    .reviewer-detail { font-size: .72rem; color: #9a7e6f; letter-spacing: .05em; }
+
+    /* ── BEFORE/AFTER ── */
+    #results { background: var(--cream); }
+    .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+    .result-card { border-radius: 6px; overflow: hidden; }
+    .result-images { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .result-img {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size:.65rem; letter-spacing:.1em; text-transform:uppercase;
+      color:rgba(255,255,255,.7); font-weight:500;
+    }
+    .result-info { padding: 1.2rem; background: var(--mist); }
+    .result-info h4 { font-size:.9rem; color:var(--bark); font-weight:500; margin-bottom:.3rem; }
+    .result-info p { font-size:.78rem; color:#9a7e6f; }
+
+    /* ── INGREDIENTS ── */
+    #ingredients { background: var(--mist); }
+    .ing-showcase { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .ing-card {
+      border-radius: 8px; padding: 2rem 1.5rem; text-align: center;
+      background: var(--cream); transition: transform .3s, box-shadow .3s;
+      border-top: 3px solid transparent;
+    }
+    .ing-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(92,61,46,.1); border-top-color: var(--gold); }
+    .ing-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+    .ing-card h4 { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--bark); margin-bottom:.5rem; }
+    .ing-card p { font-size:.78rem; color:#9a7e6f; line-height:1.65; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--cream); }
+    .faq-wrap { max-width: 740px; margin: 3.5rem auto 0; }
+    .faq-item { border-bottom: 1px solid var(--sand); }
+    .faq-q {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 0; background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--bark);
+      text-align: left; font-weight: 400;
+    }
+    .faq-q .icon {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--warm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1.1rem; color: var(--gold);
+      transition: transform .3s, background .3s;
+    }
+    .faq-item.open .faq-q .icon { transform: rotate(45deg); background: var(--gold); color: var(--cream); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height .4s ease;
+    }
+    .faq-a p { padding: 0 0 1.4rem; font-size: .88rem; color: #7a6355; line-height: 1.8; font-weight: 300; }
+
+    /* ── CTA BANNER ── */
+    #cta-banner {
+      background: linear-gradient(135deg, var(--bark) 0%, #3d2418 100%);
+      text-align: center; padding: 6rem 5vw;
+      position: relative; overflow: hidden;
+    }
+    #cta-banner::before {
+      content:''; position:absolute; top:-60px; right:-60px;
+      width:320px; height:320px; border-radius:50%;
+      background: rgba(212,165,90,.08);
+    }
+    #cta-banner::after {
+      content:''; position:absolute; bottom:-80px; left:-40px;
+      width:240px; height:240px; border-radius:50%;
+      background: rgba(212,165,90,.06);
+    }
+    #cta-banner h2 { color: var(--cream); position: relative; z-index: 1; max-width: 560px; margin: 0 auto 1rem; }
+    #cta-banner p { color: rgba(249,244,238,.65); margin-bottom: 2.4rem; font-size:.95rem; position:relative; z-index:1; }
+    #cta-banner .btn-primary { background: var(--accent); position: relative; z-index: 1; }
+    #cta-banner .btn-primary:hover { background: var(--warm); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: rgba(249,244,238,.7);
+      padding: 4rem 5vw 2rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand .nav-logo { font-size: 1.4rem; display: block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: .82rem; line-height: 1.75; max-width: 260px; }
+    .footer-col h5 { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .footer-col a { font-size: .82rem; color: rgba(249,244,238,.5); text-decoration: none; transition: color .2s; }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.8rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: .75rem; }
+    .social-links { display: flex; gap: 1rem; }
+    .social-links a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(249,244,238,.5); text-decoration: none; font-size: .85rem;
+      transition: all .25s;
+    }
+    .social-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; text-align: center; padding-top: 110px; }
+      .hero-sub { max-width: 100%; }
+      .hero-stats { justify-content: center; }
+      .btn-group { justify-content: center; }
+      .hero-visual { margin-top: 3rem; }
+      .hero-illustration { width: 280px; height: 340px; }
+      .science-grid, .products-grid, .reviews-grid, .results-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .ing-showcase { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    }
+    @media (max-width: 540px) {
+      .steps-grid, .ing-showcase { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-badge { width: 85px; height: 85px; }
+      .hero-badge big { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Lumi<span>næ</span></div>
+  <ul class="nav-links">
+    <li><a href="#science">Science</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#cta-banner" class="nav-cta">Shop Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-text fade-up">
+    <div class="hero-eyebrow">Clinically Proven Formula</div>
+    <h1>Reclaim Your<br><em>Crown.</em><br>Naturally.</h1>
+    <p class="hero-sub">Luminae harnesses the power of botanical actives and cutting-edge trichology science to revive dormant follicles and restore your hair's natural density.</p>
+    <div class="btn-group">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#science" class="btn-outline">The Science</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">94%</span>
+        <span class="stat-label">Reported Growth</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">12 Wk</span>
+        <span class="stat-label">Visible Results</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">50K+</span>
+        <span class="stat-label">Happy Customers</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up">
+    <div class="hero-illustration">
+      <div class="hero-badge">
+        <big>100%</big>
+        <small>Natural<br>Actives</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span class="marquee-item">Dermatologist Tested</span>
+    <span class="marquee-item">Sulfate Free</span>
+    <span class="marquee-item">Cruelty Free</span>
+    <span class="marquee-item">Clinically Proven</span>
+    <span class="marquee-item">Vegan Friendly</span>
+    <span class="marquee-item">No Parabens</span>
+    <span class="marquee-item">FDA Compliant</span>
+    <span class="marquee-item">Dermatologist Tested</span>
+    <span class="marquee-item">Sulfate Free</span>
+    <span class="marquee-item">Cruelty Free</span>
+    <span class="marquee-item">Clinically Proven</span>
+    <span class="marquee-item">Vegan Friendly</span>
+    <span class="marquee-item">No Parabens</span>
+    <span class="marquee-item">FDA Compliant</span>
+  </div>
+</div>
+
+<!-- SCIENCE -->
+<section id="science">
+  <div class="section-tag">Our Approach</div>
+  <h2>Rooted in <em>Trichology</em><br>Science</h2>
+  <div class="science-grid">
+    <div class="science-text fade-up">
+      <p>Hair loss affects over 80 million people in the United States alone. Most treatments target symptoms — we go deeper, addressing the root causes at the follicular level.</p>
+      <p>Our proprietary Follicle Revival Complex™ combines 11 clinically-studied botanicals that work synergistically to reduce DHT sensitivity, improve scalp microcirculation, and extend the anagen (growth) phase of each follicle.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-icon">🔬</span>
+          <div>
+            <h4>DHT Inhibition</h4>
+            <p>Block the hormone most responsible for follicle miniaturisation using plant-based 5-alpha reductase inhibitors.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">🩸</span>
+          <div>
+            <h4>Scalp Microcirculation</h4>
+            <p>Enhance blood flow to deliver oxygen and nutrients directly to the follicle bulb for accelerated growth.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">🌿</span>
+          <div>
+            <h4>Follicle Reactivation</h4>
+            <p>Wake dormant follicles stuck in the telogen phase and gently transition them back into active growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="science-visual fade-up">
+      <div class="science-card">
+        <h3>Active Ingredient Potency</h3>
+        <div class="ingredient-list">
+          <div class="ingredient">
+            <span class="ing-name">Saw Palmetto</span>
+            <div class="ing-bar-wrap"><div class="ing-bar" style="width:92%"></div></div>
+            <span class="ing-pct">92%</span>
+          </div>
+          <div class="ingredient">
+            <span class="ing-name">Biotin Complex</span>
+            <div class="ing-bar-wrap"><div class="ing-bar" style="width:88%"></div></div>
+            <span class="ing-pct">88%</span>
+          </div>
+          <div class="ingredient">
+            <span class="ing-name">Rosemary Extract</span>
+            <div class="ing-bar-wrap"><div class="ing-bar" style="width:85%"></div></div>
+            <span class="ing-pct">85%</span>
+          </div>
+          <div class="ingredient">
+            <span class="ing-name">Pumpkin Seed Oil</span>
+            <div class="ing-bar-wrap"><div class="ing-bar" style="width:79%"></div></div>
+            <span class="ing-pct">79%</span>
+          </div>
+          <div class="ingredient">
+            <span class="ing-name">Caffeine Anhydrous</span>
+            <div class="ing-bar-wrap"><div class="ing-bar" style="width:74%"></div></div>
+            <span class="ing-pct">74%</span>
+          </div>
+          <div class="ingredient">
+            <span class="ing-name">Niacinamide B3</span>
+            <div class="ing-bar-wrap"><div class="ing-bar" style="width:70%"></div></div>
+            <span class="ing-pct">70%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">Our Range</div>
+      <h2>The Complete <em>Ritual</em></h2>
+    </div>
+    <a href="#cta-banner" class="btn-outline">View All →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-bg" style="background:linear-gradient(145deg,#d4b896,#c9a882)">
+          <div class="product-orb" style="background:linear-gradient(145deg,#e8d5b8,#b08850)"></div>
+        </div>
+        <span class="product-tag">Bestseller</span>
+      </div>
+      <div class="product-info">
+        <h3>Growth Serum</h3>
+        <p>Daily scalp serum with concentrated Follicle Revival Complex™. Apply to parting lines morning and night.</p>
+        <div class="product-footer">
+          <span class="price">₹2,499</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-bg" style="background:linear-gradient(145deg,#c5b4a0,#a07848)">
+          <div class="product-orb" style="background:linear-gradient(145deg,#dac4a4,#8a6038)"></div>
+        </div>
+        <span class="product-tag">New</span>
+      </div>
+      <div class="product-info">
+        <h3>Nourishing Shampoo</h3>
+        <p>Sulfate-free, DHT-blocking shampoo infused with rosemary and caffeine to stimulate follicles at every wash.</p>
+        <div class="product-footer">
+          <span class="price">₹1,299</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-bg" style="background:linear-gradient(145deg,#b8a898,#8a7060)">
+          <div class="product-orb" style="background:linear-gradient(145deg,#cfc0b0,#705040)"></div>
+        </div>
+        <span class="product-tag">Kit</span>
+      </div>
+      <div class="product-info">
+        <h3>Complete Growth Kit</h3>
+        <p>The full 3-step system: serum, shampoo, and deep-conditioning mask — bundled for maximum synergy and savings.</p>
+        <div class="product-footer">
+          <span class="price">₹4,199</span>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL STEPS -->
+<section id="ritual">
+  <div class="section-tag">How It Works</div>
+  <h2>The Four-Step <em>Ritual</em></h2>
+  <div class="steps-grid">
+    <div class="step-card fade-up">
+      <div class="step-num">01</div>
+      <div class="step-icon">🧴</div>
+      <h4>Cleanse</h4>
+      <p>Begin with our DHT-blocking shampoo. Massage gently for 2 minutes to activate micro-circulation before rinsing.</p>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-num">02</div>
+      <div class="step-icon">💧</div>
+      <h4>Apply Serum</h4>
+      <p>Part your hair and drop the serum directly onto the scalp. Spread using fingertips in circular motions.</p>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-num">03</div>
+      <div class="step-icon">✋</div>
+      <h4>Massage</h4>
+      <p>Use the jade scalp massager for 5 minutes to amplify absorption and stimulate follicle blood flow.</p>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-num">04</div>
+      <div class="step-icon">🌙</div>
+      <h4>Repeat Nightly</h4>
+      <p>Consistency is key. Results accelerate exponentially after 8 weeks of uninterrupted daily use.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-tag">Before & After</div>
+  <h2>Real Results, <em>Real People</em></h2>
+  <div class="results-grid">
+    <div class="result-card fade-up">
+      <div class="result-images">
+        <div class="result-img" style="background:#c8b5a0">Before</div>
+        <div class="result-img" style="background:#8a6040">After</div>
+      </div>
+      <div class="result-info">
+        <h4>Priya M. — 16 weeks</h4>
+        <p>Significant density increase along hairline and crown. Hair fall reduced by 70%.</p>
+      </div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-images">
+        <div class="result-img" style="background:#b8a898">Before</div>
+        <div class="result-img" style="background:#704828">After</div>
+      </div>
+      <div class="result-info">
+        <h4>Rahul K. — 12 weeks</h4>
+        <p>Temple recession visibly reduced. New baby hairs visible across the entire front hairline.</p>
+      </div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-images">
+        <div class="result-img" style="background:#d0c0b0">Before</div>
+        <div class="result-img" style="background:#987050">After</div>
+      </div>
+      <div class="result-info">
+        <h4>Anjali S. — 20 weeks</h4>
+        <p>Postpartum hair loss reversed. Full thickness restored with noticeably improved shine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section id="ingredients">
+  <div class="section-tag">What's Inside</div>
+  <h2>Powered by <em>Nature's Finest</em></h2>
+  <div class="ing-showcase">
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">🌿</div>
+      <h4>Rosemary Extract</h4>
+      <p>Proven to rival minoxidil in stimulating hair growth without the side effects. Activates dermal papilla cells.</p>
+    </div>
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">☕</div>
+      <h4>Caffeine</h4>
+      <p>Penetrates the follicle to counteract DHT effects and extend the anagen growth phase by up to 46%.</p>
+    </div>
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">🎃</div>
+      <h4>Pumpkin Seed Oil</h4>
+      <p>Rich in beta-sitosterol, a potent plant-based DHT blocker that reduces hair thinning at the root.</p>
+    </div>
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">🌴</div>
+      <h4>Saw Palmetto</h4>
+      <p>The most studied botanical for hair loss. Inhibits 5-alpha reductase with a 60% success rate in clinical trials.</p>
+    </div>
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">🧪</div>
+      <h4>Biotin Complex</h4>
+      <p>A full spectrum B-vitamin complex that strengthens the hair keratin structure and reduces breakage.</p>
+    </div>
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">🫧</div>
+      <h4>Niacinamide B3</h4>
+      <p>Improves scalp barrier health, reduces inflammation that impairs follicle function, boosts microcirculation.</p>
+    </div>
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">🌺</div>
+      <h4>Hibiscus Flower</h4>
+      <p>Ancient Ayurvedic remedy rich in amino acids and vitamin C that directly nourishes and strengthens roots.</p>
+    </div>
+    <div class="ing-card fade-up">
+      <div class="ing-emoji">🫚</div>
+      <h4>Castor Oil</h4>
+      <p>Ricinoleic acid increases scalp prostaglandin absorption and creates the ideal environment for growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-tag">Testimonials</div>
+  <h2>Loved by <em>Thousands</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <blockquote>"After 6 months of postpartum hair loss I was devastated. Within 10 weeks of using Luminae I had visible new growth all along my hairline. I cried happy tears."</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:var(--warm)">P</div>
+        <div>
+          <div class="reviewer-name">Priya Mehta</div>
+          <div class="reviewer-detail">Mumbai · Verified Buyer · 4 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I've tried everything — from minoxidil to expensive transplants. Luminae is the first natural product that's genuinely made a difference to my temple recession."</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:var(--bark)">R</div>
+        <div>
+          <div class="reviewer-name">Rahul Khanna</div>
+          <div class="reviewer-detail">Delhi · Verified Buyer · 2 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="stars">★★★★☆</div>
+      <blockquote>"The serum smells incredible and the scalp massage routine has become my favourite part of the evening. My hair thickness has visibly improved since starting 12 weeks ago."</blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:var(--gold)">A</div>
+        <div>
+          <div class="reviewer-name">Anjali Sharma</div>
+          <div class="reviewer-detail">Bangalore · Verified Buyer · 3 months ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="text-align:center; margin-bottom: 1rem;">
+    <div class="section-tag" style="justify-content:center">Got Questions?</div>
+    <h2>Frequently Asked <em>Questions</em></h2>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        How long before I see results?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Most users notice reduced hair fall within 4–6 weeks. Visible new growth typically appears between weeks 8–12. Full density restoration may take 4–6 months, depending on the severity of hair loss. Consistency is essential — missing applications can delay results.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        Is Luminae safe for all hair types?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Yes. Our formula is dermatologist-tested and suitable for all hair types — straight, wavy, coily, or curly — across all ethnicities. It is free from sulfates, parabens, silicones, and synthetic fragrances. If you have a specific scalp condition, consult your dermatologist first.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        Can I use Luminae if I colour or chemically treat my hair?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Absolutely. Luminae is safe to use alongside colour treatments, keratin treatments, and relaxers. In fact, the strengthening botanicals can help protect against the breakage often caused by chemical processing.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        What makes Luminae different from minoxidil?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Minoxidil is a pharmaceutical vasodilator that requires continuous use and carries known side effects. Luminae uses plant-derived actives that address the hormonal and nutritional root causes of hair loss. Our approach supports lasting follicle health rather than just temporary stimulation.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        Do you offer a money-back guarantee?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Yes — we offer a 90-day satisfaction guarantee. If you are not happy with your results, contact us within 90 days of purchase for a full refund, no questions asked. We stand behind every bottle we sell.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta-banner">
+  <h2>Begin Your Growth <em>Journey</em> Today</h2>
+  <p>Join over 50,000 customers who have transformed their hair. Free shipping on orders above ₹999.</p>
+  <a href="#products" class="btn-primary">Shop the Collection</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Lumi<span>næ</span></span>
+      <p>Science-backed, botanically powered hair growth solutions for every hair journey. Made with intention. Backed by trichology.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#">Growth Serum</a></li>
+        <li><a href="#">Nourishing Shampoo</a></li>
+        <li><a href="#">Scalp Mask</a></li>
+        <li><a href="#">Complete Kit</a></li>
+        <li><a href="#">Supplements</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Learn</h5>
+      <ul>
+        <li><a href="#">The Science</a></li>
+        <li><a href="#">Ingredients</a></li>
+        <li><a href="#">Hair Loss Guide</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Luminae Hair Growth. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" title="Instagram">IG</a>
+      <a href="#" title="YouTube">YT</a>
+      <a href="#" title="Pinterest">PT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 0.07) + 's';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFAQ(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex; flex-direction:column; position:absolute; top:72px; left:0; right:0; background:var(--cream); padding:1.5rem 5vw; gap:1.2rem; box-shadow:0 8px 24px rgba(92,61,46,.1);';
+    }
+  }
+</script>
+</body>
+</html>
